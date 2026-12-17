@@ -1,0 +1,93 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"trae": {
+		"workspaceId": "9de3785ea1e8d2a4f03b7ecf092ef018"
+	},
+	"extensions": {
+		"recommendations": [
+			"tomblind.local-lua-debugger-vscode",
+			"sumneko.lua",
+			"w88975.code-translate",
+			"actboy168.lua-debug",
+			"santacodes.santacodes-region-viewer"
+		],
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"type": "lua-local",
+				"request": "launch",
+				"name": "Debug",
+				"program": {
+					"command": "${workspaceFolder}/src/love/love.exe"
+				},
+				"args": [
+					"${workspaceFolder}/src",
+					"debug"
+				],
+				"scriptRoots": [
+					"${workspaceFolder}/src"
+				],
+				"breakInCoroutines": true
+			},
+			{
+				"type": "lua-local",
+				"request": "launch",
+				"name": "Release",
+				"program": {
+					"command": "${workspaceFolder}/src/love/love.exe"
+				},
+				"args": [
+					"${workspaceFolder}/src",
+					"release"
+				],
+				"scriptRoots": [
+					"${workspaceFolder}/src"
+				]
+			}
+		]
+	},
+	"settings": {
+		"editor.defaultFormatter": "sumneko.lua",
+		"Lua.runtime.version": "LuaJIT",
+		"Lua.workspace.checkThirdParty": true,
+		"Lua.runtime.special": {
+			"love.filesystem.load": "loadfile"
+		},
+		"Lua.workspace.library": [
+			"${3rd}/love2d/library",
+			"${3rd}/lfs/library"
+		],
+		"Lua.diagnostics.disable": [
+			"lowercase-global",
+			"need-check-nil",
+			"duplicate-index",
+			"inject-field",
+			"param-type-mismatch",
+			"duplicate-set-field",
+			"cast-local-type",
+			"undefined-global",
+			"undefined-field",
+			"trailing-space"
+		],
+		"editor.formatOnPaste": true,
+		"Lua.workspace.ignoreDir": [
+			".vscode",
+			"./src/all-desktop/assets",
+			"./src/kr[0-9]-desktop/assets",
+			"./src/kr[0-9]/data",
+		],
+		"Lua.diagnostics.workspaceEvent": "None",
+		"Lua.diagnostics.workspaceDelay": -1,
+		"Lua.diagnostics.globals": [
+			"lfs"
+		],
+		"Lua.diagnostics.enable": false,
+		"search.useIgnoreFiles": false,
+	}
+}
