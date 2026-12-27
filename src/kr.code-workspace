@@ -24,13 +24,18 @@
 				"request": "launch",
 				"name": "Debug",
 				"program": {
-					"command": "${workspaceFolder}/src/love/love.exe"
+					"command": "${workspaceFolder}/love/lovec.exe"
 				},
 				"args": [
-					"${workspaceFolder}/src",
-					"debug"
+					"${workspaceFolder}",
+					"debug",
+					"-log_level",
+					"5"
 				],
+				"cwd": "${workspaceFolder}/..",
 				"scriptRoots": [
+					"${workspaceFolder}/overlay",
+					"${workspaceFolder}",
 					"${workspaceFolder}/src"
 				],
 				"breakInCoroutines": true
@@ -40,13 +45,15 @@
 				"request": "launch",
 				"name": "Release",
 				"program": {
-					"command": "${workspaceFolder}/src/love/love.exe"
+					"command": "${workspaceFolder}/love/lovec.exe"
 				},
 				"args": [
-					"${workspaceFolder}/src",
-					"release"
+					"${workspaceFolder}"
 				],
+				"cwd": "${workspaceFolder}/..",
 				"scriptRoots": [
+					"${workspaceFolder}/overlay",
+					"${workspaceFolder}",
 					"${workspaceFolder}/src"
 				]
 			}
