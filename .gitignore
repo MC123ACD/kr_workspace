@@ -7,15 +7,3 @@ Kingdom Rush Origins
 
 # 运行时游戏目录：使用者自己放入游戏本体
 src/src/*
-!src/src/.gitkeep
-
-# 配置脚本覆盖文件前的备份
-src/backup/
-
-# Python 缓存
-__pycache__/
-
-# Nuitka 构建中间目录
-*.build/
-*.dist/
-*.onefile-build/
