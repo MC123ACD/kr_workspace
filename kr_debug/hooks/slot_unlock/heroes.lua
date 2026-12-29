@@ -12,14 +12,10 @@ local M = {}
 function M.unlock_all(slot)
 	log.debug("解锁存档中的所有英雄中...")
 
-	slot.heroes = {
-		status = {},
-	}
-
 	local map_data = require("data.map_data")
 	for key, data in pairs(map_data.hero_data or map_data.hero_data_iap) do
 		local name = data.name or key
-		slot.heroes.status[name] = { xp = 100000000 }
+		slot.heroes.status[name].xp = 100000000
 
 		log.paranoid("已解锁英雄: %s", name)
 	end
