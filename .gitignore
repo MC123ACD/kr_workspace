@@ -1,9 +1,1 @@
-# 本地对照用的反编译源码，不随工作区分发
-Kingdom Rush
-Kingdom Rush Alliance
-Kingdom Rush Frontiers
-Kingdom Rush Genesis
-Kingdom Rush Origins
-
-# 运行时游戏目录：使用者自己放入游戏本体
-src/src/*
+.love_save

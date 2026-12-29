@@ -1,14 +1,16 @@
 --- 解锁存档中的成就的模块。
 
 local config = require("kr_debug.config")
-local log = require(config.log_module_path):new("kr_debug.fallback_modules.slot_unlocker.achievements")
+local log = require(config.log_module_path):new("kr_debug.hooks.slot_unlock.achievements")
 
 local M = {}
 
 --- 解锁存档中的所有成就。
 function M.unlock_all(slot)
 	log.debug("解锁存档中的所有成就中...")
-	
+
+	slot.achievements = {}
+
 	local achievements_data = require("data.achievements_data")
 	for _, achievement in ipairs(achievements_data) do
 		slot.achievements[achievement.name] = true

@@ -1,8 +1,9 @@
 require("lldebugger").start()
 
-require("src.version")
+require("version")
 version.build = "DEBUG"
 
-require("src.main")
+require("game_main")
 
-require("kr_debug.kr_debug").install()
+local kr_debug = require("kr_debug.kr_debug")
+lldebugger.call(kr_debug.install)

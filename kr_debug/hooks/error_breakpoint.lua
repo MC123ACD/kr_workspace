@@ -15,10 +15,15 @@ function M.install()
 
 	local original_love_run = love.run
 	function love.run()
-		require("lldebugger").call(original_love_run)
+		lldebugger.call(original_love_run)
+	end
+
+	local original_require = require
+	function _G.require(module_name)
+		return lldebugger.call(original_require, nil, module_name)
 	end
 
 	log.info("已安装错误断点钩子")
-end	
+end
 
 return M

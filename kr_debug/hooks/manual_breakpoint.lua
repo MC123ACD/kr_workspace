@@ -12,14 +12,13 @@ function M.install()
 		return
 	end
 	log.debug("安装手动断点钩子中...")
-	
-	local original_love_keypressed = love.keypressed
 
+	local original_love_keypressed = love.keypressed
 	function love.keypressed(key, scancode, isrepeat)
 		original_love_keypressed(key, scancode, isrepeat)
 
 		if key == config.manual_breakpoint_key then
-			require("lldebugger").start()
+			lldebugger.start()
 		end
 	end
 

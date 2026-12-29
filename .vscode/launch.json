@@ -1,0 +1,35 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "lua-local",
+			"request": "launch",
+			"name": "Debug Game",
+			"program": {
+				"command": "${workspaceFolder}/love/lovec.exe"
+			},
+			"args": [
+				"${workspaceFolder}/src"
+			],
+			"scriptRoots": [
+				"${workspaceFolder}",
+				"${workspaceFolder}/src"
+			],
+			"cwd": "${workspaceFolder}",
+			"env": {
+				"APPDATA": "${workspaceFolder}/.love_save"
+			},
+			"breakInCoroutines": true
+		},
+		{
+			"type": "lua-local",
+			"request": "launch",
+			"name": "Debug Lua",
+			"program": {
+				"lua": "${workspaceFolder}/bin/luajit.exe",
+				"file": "${file}"
+			},
+			"breakInCoroutines": true
+		}
+	]
+}
