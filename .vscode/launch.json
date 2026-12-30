@@ -19,7 +19,7 @@
 			],
 			"cwd": "${workspaceFolder}",
 			"env": {
-				"APPDATA": "${workspaceFolder}/.love_save"
+				"APPDATA": "${workspaceFolder}/.user_data"
 			},
 			"breakInCoroutines": true
 		},

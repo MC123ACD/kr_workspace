@@ -10,67 +10,20 @@
 4. 用 VS Code 打开 `kr_workspace.code-workspace`。
 5. 在 ”运行和调试“ 中启动游戏。
 
-## 说明
-
-为了避免污染用户目录，用户数据将会写入到 `.love_save\LOVE` 目录中。
-
 ## 目录说明
 
 ```text
-kr_workspace    # 工作区根目录
-│  .gitignore
-│  check_src.py
-│  config_src.bat
-│  kr_workspace.code-workspace
-│  main.lua
-│  README.md
-│
-├─.vscode    # VS Code 配置目录
-│      launch.json
-│
-├─bin    # 二进制文件目录
-│      lua51.dll
-│      luajit.exe
-│      luajit_decompiler_v2.exe
-│
-├─kr_debug    # kr_debug 模块目录
-│  │  config.lua
-│  │  constants.lua
-│  │  kr_debug.lua
-│  │
-│  └─hooks    # 钩子目录
-│      │  bypass_authorize.lua
-│      │  error_breakpoint.lua
-│      │  installer.lua
-│      │  manual_breakpoint.lua
-│      │
-│      └─slot_unlock    # 存档解锁模块目录
-│              achievements.lua
-│              heroes.lua
-│              levels.lua
-│              powers.lua
-│              seens.lua
-│              slot_unlock.lua
-│
-├─love    # Love 游戏引擎目录
-│      game.ico
-│      khttps.dll
-│      ksystem.dll
-│      libcurl-x64.dll
-│      love.dll
-│      love.exe
-│      love.ico
-│      lovec.exe
-│      lua51.dll
-│      mpg123.dll
-│      msvcp120.dll
-│      msvcr120.dll
-│      OpenAL32.dll
-│      SDL2.dll
-│      steam_api.dll
-│      steam_appid.txt
-│
-└─src
+kr_workspace            # 工作区根目录
+├─.github               # GitHub 配置目录
+│  └─workflows          # GitHub 工作流目录
+├─.user_data            # 用户数据目录
+├─.vscode               # VS Code 配置目录
+├─bin                   # 二进制文件目录
+├─kr_debug              # 调试工具目录
+│  └─hooks              # 钩子目录
+│      └─slot_unlock    # 存档解锁钩子目录
+├─love                  # Love 游戏引擎目录
+└─src                   # 源代码目录
 ```
 
 ## 配置文件
