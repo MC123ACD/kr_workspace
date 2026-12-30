@@ -16,13 +16,9 @@ function M.unlock_all(slot)
 
     log.debug("解锁存档中的所有能力中...")
 
-    slot.powers = {
-        status = {},
-    }
-
     local map_data = require(config.map_data_module_path)
     for power_name, _data in pairs(map_data.power_data_iap) do
-        slot.powers.status[power_name] = { xp = 100000000 }
+        slot.powers.status[power_name].xp = 100000000
 
         log.paranoid("已解锁能力: %s", power_name)
     end

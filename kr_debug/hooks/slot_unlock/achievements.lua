@@ -9,8 +9,6 @@ local M = {}
 function M.unlock_all(slot)
 	log.debug("解锁存档中的所有成就中...")
 
-	slot.achievements = {}
-
 	local achievements_data = require(config.achievements_data_module_path)
 	for _, achievement in ipairs(achievements_data) do
 		slot.achievements[achievement.name] = true
