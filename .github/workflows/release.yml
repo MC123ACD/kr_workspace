@@ -34,7 +34,8 @@ jobs:
             echo "RELEASE_NAME=Build ${short_sha}"
           } >> "$GITHUB_ENV"
 
-          zip -q -r "$archive" src
+          archive_path="$PWD/$archive"
+          (cd src && zip -q -r "$archive_path" .)
 
           test -s "$archive"
           echo "打包完成: $archive"
@@ -52,7 +53,7 @@ jobs:
 
           - 提交：[$GITHUB_SHA](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)
           - 分支：\`$GITHUB_REF_NAME\`
-          - 压缩包：\`$ARCHIVE_NAME\`（仅包含根目录 \`src\` 目录）
+          - 压缩包：\`$ARCHIVE_NAME\`（仅包含根目录 \`src\` 内的文件）
           EOF
 
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
