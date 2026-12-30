@@ -43,7 +43,7 @@ def check_file(path: Path) -> str | None:
 
 
 def main() -> None:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else "src")
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "src/src")
     if not root.is_dir():
         print(f"目录不存在: {root}")
         return

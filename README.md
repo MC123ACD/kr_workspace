@@ -4,26 +4,29 @@
 
 ## 使用方法
 
-1. 将游戏本体 `.exe` 解压。
-2. 将解压出来的文件放进 `src` 目录。
-3. 运行 `config_src.bat` 配置游戏环境。
-4. 用 VS Code 打开 `kr_workspace.code-workspace`。
-5. 在 ”运行和调试“ 中启动游戏。
+1. 下载 GitHub 的 Release 中的工作区压缩包。
+2. 解压工作区压缩包。
+3. 将游戏本体 `.exe` 解压。
+4. 将解压出来的文件放到工作区的 `src` 目录。
+5. 运行工作区的 `config_src.bat` 配置游戏环境。
+6. 用 VS Code 打开工作区的 `kr_workspace.code-workspace`。
+7. 在 ”运行和调试“ 中即可启动游戏。
+
+## 说明
+
+为了避免污染用户数据，调试时用户数据将会写入到 `src/.user_data` 目录。
 
 ## 目录说明
 
 ```text
 kr_workspace            # 工作区根目录
-├─.github               # GitHub 配置目录
-│  └─workflows          # GitHub 工作流目录
-├─.user_data            # 用户数据目录
 ├─.vscode               # VS Code 配置目录
 ├─bin                   # 二进制文件目录
 ├─kr_debug              # 调试工具目录
 │  └─hooks              # 钩子目录
 │      └─slot_unlock    # 存档解锁钩子目录
 ├─love                  # Love 游戏引擎目录
-└─src                   # 源代码目录
+└─src                   # 游戏源代码目录
 ```
 
 ## 配置文件

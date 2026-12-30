@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"trae": {
+		"workspaceId": "9de3785ea1e8d2a4f03b7ecf092ef018"
+	},
+	"extensions": {
+		"recommendations": [
+			"tomblind.local-lua-debugger-vscode",
+			"sumneko.lua",
+		],
+	},
+	"settings": {
+		"Lua.diagnostics.enable": false,
+		"Lua.completion.autoRequire": false,
+		"Lua.runtime.version": "LuaJIT",
+		"Lua.workspace.ignoreDir": [
+			"./src/all-desktop/assets",
+			"./src/kr[1-6]-desktop/assets",
+			"./src/kr[1-6]/data/exoskeletons",
+		],
+		"Lua.workspace.library": [
+			"${3rd}/love2d/library",
+		],
+	}
+}

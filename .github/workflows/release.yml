@@ -19,7 +19,7 @@ jobs:
       - name: 检出代码
         uses: actions/checkout@v6
 
-      - name: 打包未被 .gitignore 忽略的文件
+      - name: 打包根目录 src
         shell: bash
         run: |
           set -euo pipefail
@@ -34,13 +34,7 @@ jobs:
             echo "RELEASE_NAME=Build ${short_sha}"
           } >> "$GITHUB_ENV"
 
-          # 先完整生成文件列表，避免把正在创建的压缩包自己打进去
-          file_list="$(mktemp)"
-          trap 'rm -f "$file_list"' EXIT
-
-          # 已跟踪 + 未跟踪但未被 .gitignore 忽略的文件
-          git ls-files -z -c -o --exclude-standard > "$file_list"
-          xargs -0 -r zip -q -r "$archive" < "$file_list"
+          zip -q -r "$archive" src
 
           test -s "$archive"
           echo "打包完成: $archive"
@@ -58,7 +52,7 @@ jobs:
 
           - 提交：[$GITHUB_SHA](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)
           - 分支：\`$GITHUB_REF_NAME\`
-          - 压缩包：\`$ARCHIVE_NAME\`（包含仓库中所有未被 \`.gitignore\` 忽略的文件）
+          - 压缩包：\`$ARCHIVE_NAME\`（仅包含根目录 \`src\` 目录）
           EOF
 
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
