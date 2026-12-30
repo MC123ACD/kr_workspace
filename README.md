@@ -20,6 +20,7 @@
 
 ```text
 kr_workspace            # 工作区根目录
+├─.user_data            # 用户数据目录
 ├─.vscode               # VS Code 配置目录
 ├─bin                   # 二进制文件目录
 ├─kr_debug              # 调试工具目录
@@ -52,3 +53,12 @@ kr_workspace            # 工作区根目录
 | `error_breakpoint_enabled` | 是否启用错误断点 | `boolean` | `true` |
 | `manual_breakpoint_enabled` | 是否启用手动断点 | `boolean` | `true` |
 | `manual_breakpoint_key` | 手动断点触发快捷键 | `string` | `"0"` |
+
+## 项目目录说明
+
+```text
+kr_workspace            # 工作区根目录
+├─.github               # GitHub 配置目录
+│  └─workflows          # GitHub 工作流目录
+└─src                   # 源代码目录
+```
