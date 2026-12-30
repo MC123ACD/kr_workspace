@@ -3,7 +3,7 @@
 local M = {}
 
 --- 游戏版本枚举。
-M.KrGame = {
+M.KrVersion = {
     --- 游戏版本: 一代（Kingdom Rush）。
     KR1 = "kr1",
     --- 游戏版本: 二代前线（Kingdom Rush Frontiers）。

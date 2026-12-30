@@ -10,6 +10,10 @@
 4. 用 VS Code 打开 `kr_workspace.code-workspace`。
 5. 在 ”运行和调试“ 中启动游戏。
 
+## 说明
+
+为了避免污染用户目录，用户数据将会写入到 `.love_save\LOVE` 目录中。
+
 ## 目录说明
 
 ```text
@@ -73,15 +77,22 @@ kr_workspace    # 工作区根目录
 
 在 `kr_debug/config.lua` 中配置 kr_debug 的运行时行为。
 
-当前开关：
-    log_module_path: string = "klua.log" 			-- 日志模块路径
-    bypass_authorize: boolean = true 					-- 是否绕过平台验证
-
-    fallback_missing_modules: boolean = true 	-- 是否启用游戏缺少模块时使用 kr_debug 的兜底实现
-    
-    debug_new_slot_unlock_all: boolean = true -- 是否启用调试模式新存档解锁所有内容
-
-    error_breakpoint_enabled: boolean = true 	-- 是否启用错误断点
-
-    manual_breakpoint_enabled: boolean = true -- 是否启用手动断点
-    manual_breakpoint_key: string = "0" 			-- 手动断点触发快捷键
+| 配置key | 描述 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `log_module_path` | 日志模块路径 | `string` | `"klua.log"` |
+| `game_settings_module_path` | 游戏设置模块路径 | `string` | `"game_settings"` |
+| `map_data_module_path` | 地图数据模块路径 | `string` | `"data.map_data"` |
+| `achievements_data_module_path` | 成就数据模块路径 | `string` | `"data.achievements_data"` |
+| `storage_module_path` | 存档模块路径 | `string` | `"storage"` |
+| `slot_template_module_path` | 存档模板模块路径 | `string` | `"data.slot_template"` |
+| `screen_slots_module_path` | 存档选择界面模块路径 | `string` | `"screen_slots"` |
+| `signal_module_path` | 信号模块路径 | `string` | `"hump.signal"` |
+| `features_module_path` | 特性模块路径 | `string` | `"features"` |
+| `platform_services_module_path` | 平台服务模块路径 | `string` | `"platform_services"` |
+| `platform_services_steam_module_path` | Steam 平台服务模块路径 | `string` | `"platform_services_steam"` |
+| `bypass_authorize` | 是否绕过平台验证 | `boolean` | `true` |
+| `fallback_missing_modules` | 是否启用游戏缺少模块时使用 kr_debug 的兜底实现 | `boolean` | `true` |
+| `debug_new_slot_unlock_all` | 是否启用调试模式新存档解锁所有内容 | `boolean` | `true` |
+| `error_breakpoint_enabled` | 是否启用错误断点 | `boolean` | `true` |
+| `manual_breakpoint_enabled` | 是否启用手动断点 | `boolean` | `true` |
+| `manual_breakpoint_key` | 手动断点触发快捷键 | `string` | `"0"` |

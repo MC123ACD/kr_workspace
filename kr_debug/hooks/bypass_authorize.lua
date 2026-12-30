@@ -13,79 +13,43 @@ function M.install()
 	end
 	log.debug("安装绕过平台验证钩子中...")
 
-	local features = require("features")
+	local features = require(config.features_module_path)
 	local constants = require("kr_debug.constants")
-	local KrGame = constants.KrGame
-	if KR_GAME == KrGame.KR3 or KR_GAME == KrGame.KR2 or KR_GAME == KrGame.KR1 then
-		features.platform_services = nil
-		return
-	end
 
-	local platform_services = require("platform_services")
-	function platform_services:update(dt)
-		return true
-	end
+	local KrVersion = constants.KrVersion
+	if KR_GAME == KrVersion.KR5 or KR_GAME == KrVersion.KR6 then
+		local dlcs = features.platform_services.iap.params.dlcs
 
-	local platform_services_steam = require("platform_services_steam")
-	function platform_services_steam:get_dlcs(owned)
-		local result = {}
-		if self.dlcs then
-			for _, dlc in pairs(self.dlcs) do
+		local platform_services_steam = require(config.platform_services_steam_module_path)
+		platform_services_steam.offline = true
+
+		function platform_services_steam:get_dlcs(owned)
+			local result = {}
+			for _, dlc in ipairs(dlcs) do
 				table.insert(result, dlc.id)
 			end
+			return result
 		end
 
-		return result
-	end
-
-	local platform_services_utils = require("platform_services_utils")
-	function platform_services_utils:get_library_path()
-		if love.filesystem.isFused() then
-			return ""
-		end
-
-		local osname = love.system.getOS()
-		local path = love.filesystem.getSourceBaseDirectory() .. "/platform/bin"
-
-		if osname == "Windows" then
-			return ""
-		elseif osname == "OS X" then
-			return string.format("%s/macOS", path)
-		elseif osname == "iOS" then
-			return string.format("%s/iOS", path)
-		elseif osname == "Linux" or osname == "Android" then
-			return string.format("%s/%s", path, osname)
-		else
-			return ""
-		end
-	end
-
-	function platform_services_utils:get_library_file(name)
-		local osname = love.system.getOS()
-
-		if love.filesystem.isFused() then
-			if osname == "Windows" then
-				return name .. ".dll"
-			else
-				return name
+		function platform_services_steam:get_product(id, _reference)
+			for _, dlc in ipairs(dlcs) do
+				if id == dlc.id then
+					return {
+						id = id,
+						owned = true,
+						includes = dlc.includes and table.deepclone(dlc.includes)
+					}
+				end
 			end
+
+			return nil
 		end
 
-		local path = self:get_library_path()
-
-		if osname == "Windows" then
-			return name .. ".dll"
-		elseif osname == "OS X" then
-			return string.format("%s/lib%s.dylib", path, name)
-		elseif osname == "iOS" then
-			return string.format("%s/lib%s.a", path, name)
-		elseif osname == "Linux" or osname == "Android" then
-			return string.format("%s/lib%s.so", path, name)
-		else
-			return name
-		end
+		local platform_services = require(config.platform_services_module_path)
+		platform_services.services.iap = platform_services_steam
 	end
 
+	features.platform_services = nil
 	log.info("已安装绕过平台验证钩子")
 end
 

@@ -2,8 +2,6 @@
 
 用法:
     python check_src.py [目录]
-
-默认检查脚本所在目录下的 src。发现未反编译文件时退出码为 1，否则为 0。
 """
 
 from __future__ import annotations
@@ -44,15 +42,11 @@ def check_file(path: Path) -> str | None:
     return None
 
 
-def main() -> int:
-    root = (
-        Path(sys.argv[1])
-        if len(sys.argv) > 1
-        else Path(__file__).resolve().parent / "src"
-    )
+def main() -> None:
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "src")
     if not root.is_dir():
         print(f"目录不存在: {root}")
-        return 2
+        return
 
     files = sorted(p for p in root.rglob("*") if p.is_file())
     bad: list[tuple[Path, str]] = []
@@ -68,13 +62,16 @@ def main() -> int:
 
     if not bad:
         print("未发现未反编译的文件。")
-        return 0
+        return
 
     print(f"发现 {len(bad)} 个未反编译/异常文件:")
     for path, reason in bad:
         print(f"  {path.relative_to(root)}  [{reason}]")
-    return 1
+
+    return
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
+
+    input("\n按任意键继续...")

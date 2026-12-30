@@ -35,18 +35,15 @@ function M.unlock_all(slot)
 
 	slot.levels = {}
 
-	local game_settings = require("game_settings")
+	local game_settings = require(config.game_settings_module_path)
 	for level_index = 1, game_settings.last_level do
 		local level = {
 			stars = MAX_STARS,
 		}
 
-		-- 五代和六代特有 campaign_only_levels
-		if not table_contains(game_settings.campaign_only_levels, level_index) then
-			-- 六代有除了钢铁和英雄模式以外的更多模式，同时特有 star_counting_modes
-			for _, mode in ipairs(game_settings.star_counting_modes or BASE_MODES) do
-				level[mode] = game_settings.max_difficulty
-			end
+		-- 六代有除了钢铁和英雄模式以外的更多模式，同时特有 star_counting_modes
+		for _, mode in ipairs(game_settings.star_counting_modes or BASE_MODES) do
+			level[mode] = game_settings.max_difficulty
 		end
 
 		slot.levels[level_index] = level

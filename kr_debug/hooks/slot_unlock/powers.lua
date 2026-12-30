@@ -20,7 +20,7 @@ function M.unlock_all(slot)
         status = {},
     }
 
-    local map_data = require("data.map_data")
+    local map_data = require(config.map_data_module_path)
     for power_name, _data in pairs(map_data.power_data_iap) do
         slot.powers.status[power_name] = { xp = 100000000 }
 

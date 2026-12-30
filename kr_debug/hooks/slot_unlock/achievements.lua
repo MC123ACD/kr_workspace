@@ -11,7 +11,7 @@ function M.unlock_all(slot)
 
 	slot.achievements = {}
 
-	local achievements_data = require("data.achievements_data")
+	local achievements_data = require(config.achievements_data_module_path)
 	for _, achievement in ipairs(achievements_data) do
 		slot.achievements[achievement.name] = true
 		log.paranoid("已解锁成就: %s", achievement.name)

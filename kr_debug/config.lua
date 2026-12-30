@@ -3,6 +3,26 @@
 return {
 	--- 日志模块路径。
 	log_module_path = "klua.log",
+	--- 游戏设置模块路径。
+	game_settings_module_path = "game_settings",
+	--- 地图数据模块路径。
+	map_data_module_path = "data.map_data",
+	--- 成就数据模块路径。
+	achievements_data_module_path = "data.achievements_data",
+	--- 存档模块路径。
+	storage_module_path = "storage",
+	--- 存档模板模块路径。
+	slot_template_module_path = "data.slot_template",
+	--- 存档选择界面模块路径。
+	screen_slots_module_path = "screen_slots",
+	--- 信号模块路径。
+	signal_module_path = "hump.signal",
+	--- 特性模块路径。
+	features_module_path = "features",
+	--- 平台服务模块路径。
+	platform_services_module_path = "platform_services",
+	--- Steam 平台服务模块路径。
+	platform_services_steam_module_path = "platform_services_steam",
 
 	--- 是否绕过平台验证。
 	bypass_authorize = true,

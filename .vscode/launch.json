@@ -9,7 +9,9 @@
 				"command": "${workspaceFolder}/love/lovec.exe"
 			},
 			"args": [
-				"${workspaceFolder}/src"
+				"${workspaceFolder}/src",
+				"-log_level",
+				"5"
 			],
 			"scriptRoots": [
 				"${workspaceFolder}",
