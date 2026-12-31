@@ -35,9 +35,10 @@ jobs:
           $repoName = $env:GITHUB_REPOSITORY -replace '^.*/', ''
           $archive = "$repoName-$shortSha.zip"
           $archivePath = Join-Path $env:GITHUB_WORKSPACE $archive
+          $srcPath = Join-Path $env:GITHUB_WORKSPACE 'src'
 
           [System.IO.Compression.ZipFile]::CreateFromDirectory(
-            Join-Path $env:GITHUB_WORKSPACE 'src',
+            $srcPath,
             $archivePath,
             [System.IO.Compression.CompressionLevel]::Optimal,
             $false
