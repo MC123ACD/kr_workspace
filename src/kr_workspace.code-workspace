@@ -10,20 +10,10 @@
 	"extensions": {
 		"recommendations": [
 			"tomblind.local-lua-debugger-vscode",
-			"sumneko.lua",
+			"yinfei.luahelper"
 		],
 	},
 	"settings": {
-		"Lua.diagnostics.enable": false,
-		"Lua.completion.autoRequire": false,
-		"Lua.runtime.version": "LuaJIT",
-		"Lua.workspace.ignoreDir": [
-			"./src/all-desktop/assets",
-			"./src/kr[1-6]-desktop/assets",
-			"./src/kr[1-6]/data/exoskeletons",
-		],
-		"Lua.workspace.library": [
-			"${3rd}/love2d/library",
-		],
-	}
+		"luahelper.format.use_tab": true
+	},
 }
