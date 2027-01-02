@@ -91,14 +91,14 @@ jobs:
           $sha = $env:GITHUB_SHA
           $commitMsg = gh api "repos/$env:GH_REPO/commits/$sha" --jq '.commit.message | split("\n")[0]'
 
-          $notes = @'
+          $notes = @"
           自动由 GitHub Actions 构建并发布。
 
           - 提交：[$sha](https://github.com/$env:GH_REPO/commit/$sha)
           - 提交消息：$commitMsg
-          - 分支：`$env:GITHUB_REF_NAME`
-          - 压缩包：`$env:ARCHIVE_NAME`（仅包含根目录 `src` 内的文件）
-          '@
+          - 分支：``$env:GITHUB_REF_NAME``
+          - 压缩包：``$env:ARCHIVE_NAME``（仅包含根目录 ``src`` 内的文件）
+          "@
 
           gh release view $env:RELEASE_TAG 2>$null
           if ($LASTEXITCODE -eq 0) {

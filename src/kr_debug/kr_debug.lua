@@ -1,17 +1,17 @@
---- kr_workspace 运行时调试包。
+--- 游戏调试类模块。
 
-local config = require("kr_debug.config")
-local log = require(config.log_module_path):new("kr_debug.kr_debug")
+local log = require("klua.log"):new("kr_debug.kr_debug")
 
-local M = {}
+---@class KrDebug 游戏调试类
+local KrDebug = {}
 
---- 安装 kr_debug。
-function M.install()
-	log.info("安装 kr_debug: kr_version=%s", KR_GAME)
+---@type fun() : nil 安装 `KrDebug` 类。
+function KrDebug.install()
+	log.info("安装 KrDebug 类: kr_version=%s", KR_GAME)
 
-	require("kr_debug.hooks.installer").install_all()
+	require("kr_debug.hook_installer.installer").install_all()
 
 	return true
 end
 
-return M
+return KrDebug

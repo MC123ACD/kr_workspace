@@ -10,8 +10,9 @@
 			},
 			"args": [
 				"${workspaceFolder}/src",
+				"debug",
 				"-log_level",
-				"5"
+				"4"
 			],
 			"scriptRoots": [
 				"${workspaceFolder}",

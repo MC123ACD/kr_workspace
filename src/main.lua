@@ -1,10 +1,17 @@
-require("lldebugger").start()
+IS_DEBUG = arg[2] == "debug"
 
-require("version")
-version.build = "DEBUG"
+if IS_DEBUG then
+    require("lldebugger").start()
+
+    require("version")
+    version.build = "DEBUG"
+end
 
 require("game_main")
 
-local kr_debug = lldebugger.call(require, false, "kr_debug.kr_debug")
+if IS_DEBUG then
+    ---@type KrDebug 游戏调试包模块
+    local KrDebug = lldebugger.call(require, false, "kr_debug.kr_debug")
 
-lldebugger.call(kr_debug.install)
+    lldebugger.call(KrDebug.install)
+end
